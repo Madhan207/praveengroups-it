@@ -164,7 +164,7 @@ export default async function CorporateFunctionPage({ params }: CorporateFunctio
                 />
                 <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {cat.packages.map((pkg) => (
-                    <PricingCard key={pkg.slug} pkg={pkg} />
+                    <PricingCard key={pkg.slug} pkg={pkg} categoryName={cat.name} />
                   ))}
                 </div>
                 {cat.pricing_notes.length > 0 && (

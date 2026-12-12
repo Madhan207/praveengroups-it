@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { Check, LayoutGrid, Star, Table2 } from "lucide-react";
 
 import { PricingCard } from "@/components/ui/PricingCard";
+import { buildPlanWhatsAppUrl } from "@/lib/constants";
 import type { PackageCategory } from "@/lib/types";
 
 interface PlansExplorerProps {
@@ -107,7 +107,7 @@ export function PlansExplorer({ categories }: PlansExplorerProps) {
             {viewMode === "cards" ? (
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {cat.packages.map((pkg) => (
-                  <PricingCard key={pkg.slug} pkg={pkg} />
+                  <PricingCard key={pkg.slug} pkg={pkg} categoryName={cat.name} />
                 ))}
               </div>
             ) : (
@@ -158,12 +158,15 @@ export function PlansExplorer({ categories }: PlansExplorerProps) {
                           </ul>
                         </td>
                         <td className="p-4 align-top">
-                          <Link
-                            href={`/contact?service=${encodeURIComponent(pkg.enquiry_slug || pkg.slug)}`}
-                            className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-royal-blue px-3.5 py-2 text-xs font-semibold text-white hover:bg-electric-blue whitespace-nowrap"
+                          <a
+                            href={buildPlanWhatsAppUrl(pkg, cat.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Enquire about ${pkg.name} on WhatsApp`}
+                            className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-royal-blue px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-electric-blue whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue focus-visible:ring-offset-2"
                           >
                             Enquire
-                          </Link>
+                          </a>
                         </td>
                       </tr>
                     ))}

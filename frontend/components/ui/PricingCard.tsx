@@ -1,15 +1,17 @@
 import React from "react";
 import { Check, Star } from "lucide-react";
 
+import { buildPlanWhatsAppUrl } from "@/lib/constants";
 import type { PackageItem } from "@/lib/types";
 import { Button } from "./Button";
 
 interface PricingCardProps {
   pkg: PackageItem;
+  categoryName?: string;
 }
 
-export function PricingCard({ pkg }: PricingCardProps) {
-  const enquiryTarget = `/contact?service=${encodeURIComponent(pkg.enquiry_slug || pkg.slug)}`;
+export function PricingCard({ pkg, categoryName }: PricingCardProps) {
+  const whatsappUrl = buildPlanWhatsAppUrl(pkg, categoryName);
 
   return (
     <article
@@ -65,9 +67,11 @@ export function PricingCard({ pkg }: PricingCardProps) {
 
       <div className="mt-6 pt-4">
         <Button
-          href={enquiryTarget}
+          href={whatsappUrl}
+          external
           variant={pkg.is_recommended ? "primary" : "outline"}
           className="w-full"
+          aria-label={`${pkg.billing_cycle === "custom" ? "Request Quotation" : "Enquire About Package"} for ${pkg.name} via WhatsApp`}
         >
           {pkg.billing_cycle === "custom" ? "Request Quotation" : "Enquire About Package"}
         </Button>

@@ -64,6 +64,7 @@ export function Button({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={props["aria-label"]}
           className={classes}
         >
           {children}
@@ -71,7 +72,7 @@ export function Button({
       );
     }
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} aria-label={props["aria-label"]} className={classes}>
         {children}
       </Link>
     );

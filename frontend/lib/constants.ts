@@ -179,3 +179,56 @@ export const COMMUNITY_FOCUS_AREAS = [
   "Career Guidance",
   "Community Development",
 ];
+
+export const PLANS_WHATSAPP_NUMBER = "918675398848";
+
+export function buildPlanWhatsAppUrl(
+  pkg: {
+    name: string;
+    price_display: string;
+    subtitle?: string;
+    target_audience?: string;
+    category_name?: string;
+    condition_note?: string;
+    features?: Array<{ text: string }>;
+  },
+  categoryName?: string
+): string {
+  const lines: string[] = [
+    "Hello Praveen Groups Team,",
+    "",
+    "I would like to enquire about the following plan:",
+  ];
+
+  const resolvedCategory = categoryName || pkg.category_name;
+  if (resolvedCategory) {
+    lines.push(`*Category:* ${resolvedCategory}`);
+  }
+  lines.push(`*Plan:* ${pkg.name}`);
+  lines.push(`*Price:* ${pkg.price_display}`);
+
+  const scope = pkg.target_audience || pkg.subtitle;
+  if (scope) {
+    lines.push(`*Scope:* ${scope}`);
+  }
+
+  const features = pkg.features ?? [];
+  if (features.length > 0) {
+    lines.push("", "*Included Features:*");
+    const visible = features.slice(0, 10);
+    for (const feat of visible) {
+      lines.push(`• ${feat.text}`);
+    }
+    if (features.length > 10) {
+      lines.push(`(+${features.length - 10} more deliverables)`);
+    }
+  }
+
+  if (pkg.condition_note) {
+    lines.push("", `*Note:* ${pkg.condition_note}`);
+  }
+
+  lines.push("", "Please share the next steps and quotation details.");
+
+  return `https://wa.me/${PLANS_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
