@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { EcosystemPreview } from "@/components/sections/EcosystemPreview";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -14,9 +14,7 @@ import { Timeline } from "@/components/ui/Timeline";
 import { getBusinesses, getDivisions, getTimelineEvents } from "@/lib/api";
 import {
   CORPORATE_FUNCTIONS_GRID,
-  CORPORATE_HIGHLIGHTS,
   PHILOSOPHY_STEPS,
-  TRUST_AND_QUALITY_PILLARS,
   WHY_CHOOSE_POINTS,
 } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
@@ -40,44 +38,73 @@ export default async function HomePage() {
       {/* 1. Hero */}
       <HeroSection businesses={businesses} />
 
-      {/* 2. Corporate Overview */}
+      {/* 2. Corporate Overview (Concise Snapshot on Home; Full Profile on /about) */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
                 <SectionHeading
                   eyebrow="Corporate Overview"
                   title="Building, Connecting and Growing Businesses Through Technology"
-                  subtitle="Praveen Groups of Companies is a diversified and centralized multi-business group that focuses on corporate IT management and is driven by digital technology, headquartered at Kattipalayam in the Namakkal District of Tamil Nadu."
+                  subtitle="Headquartered at Kattipalayam in Namakkal District, Tamil Nadu, Praveen Groups unifies multiple operating divisions under centralized corporate management and corporate IT."
                 />
-                <p className="mt-5 text-base leading-relaxed text-slate-grey">
-                  We build, connect, manage, and grow businesses through technology
-                  capabilities, digital solutions, product services, and customer-focused
-                  operations — uniting e-commerce platforms and customer services on a
-                  centralized corporate framework.
-                </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button href="/about" variant="secondary">
-                    Explore About Our Group
+                    Read Full Corporate Profile
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
                   <Button href="/ecosystem" variant="outline">
-                    View Ecosystem
+                    View Business Ecosystem
                   </Button>
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-                {CORPORATE_HIGHLIGHTS.map((item) => (
-                  <Card key={item.label} className="bg-soft-white/75 p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-royal-blue">
-                      {item.label}
-                    </p>
-                    <p className="mt-2 font-heading text-base font-bold text-deep-navy">
-                      {item.value}
-                    </p>
-                  </Card>
-                ))}
+                <Card className="bg-soft-white/80 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-royal-blue">
+                    Operating Structure
+                  </p>
+                  <p className="mt-2 font-heading text-2xl font-bold text-deep-navy">
+                    {divisions.length || 5} Core Divisions
+                  </p>
+                  <p className="mt-1 text-xs text-slate-grey">
+                    Holding &amp; IT, E-Commerce, Service, Trust, and Transport
+                  </p>
+                </Card>
+                <Card className="bg-soft-white/80 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-royal-blue">
+                    Group Ecosystem
+                  </p>
+                  <p className="mt-2 font-heading text-2xl font-bold text-deep-navy">
+                    {businesses.length || 12} Group Entities
+                  </p>
+                  <p className="mt-1 text-xs text-slate-grey">
+                    Commercial brands, services, logistics, and community trusts
+                  </p>
+                </Card>
+                <Card className="bg-soft-white/80 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-royal-blue">
+                    Corporate Evolution
+                  </p>
+                  <p className="mt-2 font-heading text-2xl font-bold text-deep-navy">
+                    2020 → 2026
+                  </p>
+                  <p className="mt-1 text-xs text-slate-grey">
+                    Regional beginnings unified into formal corporate holding
+                  </p>
+                </Card>
+                <Card className="bg-soft-white/80 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-royal-blue">
+                    Headquarters
+                  </p>
+                  <p className="mt-2 font-heading text-xl font-bold text-deep-navy">
+                    Namakkal District
+                  </p>
+                  <p className="mt-1 text-xs text-slate-grey">
+                    Kattipalayam, Tamil Nadu, India
+                  </p>
+                </Card>
               </div>
             </div>
           </Reveal>
@@ -208,22 +235,28 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="lg:col-span-7">
-                <Timeline events={timelineEvents} />
+                <Timeline events={timelineEvents} compact />
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 8. Why Choose Praveen Groups? + Built On Trust & Quality */}
+      {/* 8. Why Choose Praveen Groups? */}
       <section className="bg-soft-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <SectionHeading
-              eyebrow="Why Choose Praveen Groups?"
-              title="One Corporate Framework. Multiple Business Capabilities."
-              subtitle="Built on trust, focused on quality, and driven by technology and long-term customer relationships."
-            />
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <SectionHeading
+                eyebrow="Why Choose Praveen Groups?"
+                title="One Corporate Framework. Multiple Business Capabilities."
+                subtitle="Built on trust, focused on quality, and driven by technology and long-term customer relationships."
+              />
+              <Button href="/about#governance" variant="outline" className="shrink-0">
+                Governance &amp; Quality Standards
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {WHY_CHOOSE_POINTS.map((point) => (
@@ -239,22 +272,6 @@ export default async function HomePage() {
                     {point}
                   </span>
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {TRUST_AND_QUALITY_PILLARS.map((item) => (
-                <Card key={item.title} className="p-5">
-                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-royal-blue/10 text-royal-blue">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-heading text-base font-bold text-deep-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-grey">
-                    {item.description}
-                  </p>
-                </Card>
               ))}
             </div>
           </Reveal>

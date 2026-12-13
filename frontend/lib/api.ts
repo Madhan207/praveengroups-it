@@ -60,8 +60,8 @@ export const FALLBACK_SITE_SETTINGS: SiteSetting = {
   cin_number: "",
   show_registrations: false,
   facebook_url: "https://www.facebook.com/praveengroupsofcompanies",
-  instagram_url: "https://www.instagram.com/praveengroupsofcompanies/",
-  linkedin_url: "",
+  instagram_url: "https://www.instagram.com/praveengroups.in/",
+  linkedin_url: "https://www.linkedin.com/company/praveen-groups-of-companies",
   youtube_url: "",
   x_url: "",
   official_websites: [

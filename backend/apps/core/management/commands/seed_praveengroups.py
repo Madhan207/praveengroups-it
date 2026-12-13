@@ -36,7 +36,8 @@ class Command(BaseCommand):
         setting.accounts_billing_phone = "+91 8675398848"
         setting.business_enquiries_phone = "+91 9344998848"
         setting.facebook_url = "https://www.facebook.com/praveengroupsofcompanies"
-        setting.instagram_url = "https://www.instagram.com/praveengroupsofcompanies/"
+        setting.instagram_url = "https://www.instagram.com/praveengroups.in/"
+        setting.linkedin_url = "https://www.linkedin.com/company/praveen-groups-of-companies"
         setting.official_websites = [
             {"label": "Praveen Groups (Primary)", "url": "https://www.praveengroups.in"},
             {"label": "Praveen Groups (.co.in)", "url": "https://www.praveengroups.co.in"},

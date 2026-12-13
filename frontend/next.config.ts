@@ -11,11 +11,12 @@ const apiOrigin = (() => {
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://ssl.google-analytics.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app`,
-  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app`,
+  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com`,
+  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com`,
+  "frame-src 'self' https://www.googletagmanager.com",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "object-src 'none'",

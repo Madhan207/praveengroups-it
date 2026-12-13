@@ -107,7 +107,7 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left column: Headline, Typing Company Names, Copy & CTAs */}
           <motion.div {...containerProps} className="lg:col-span-6">
-            <h1 className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-electric-blue sm:text-base">
+            <h1 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#BAE6FD] drop-shadow-[0_2px_10px_rgba(7,20,38,0.85)] sm:text-base">
               Multi-Business Group &amp; Central Corporate Digital Technology Company
             </h1>
 

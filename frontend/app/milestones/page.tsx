@@ -2,6 +2,7 @@ import React from "react";
 
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { PageHeroBackdrop } from "@/components/ui/PageHeroBackdrop";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Timeline } from "@/components/ui/Timeline";
@@ -36,8 +37,25 @@ export default async function MilestonesPage() {
             dark
             eyebrow="Evolution & Roadmap"
             title="From A Business Journey To A Unified Corporate Group"
-            subtitle="Documented company milestones managed via the Praveen Groups CMS."
+            subtitle="From regional initiatives in 2020 to multi-sector expansion in 2022 and formal corporate holding unification in 2026 — explore each documented phase of our growth."
           />
+        </div>
+      </section>
+
+      <section className="bg-white py-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <Card className="bg-soft-white/75 p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-deep-navy">
+              Built Step By Step For Long-Term Stability
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-grey sm:text-base">
+              Every phase of Praveen Groups reflects practical operational building before formal
+              scale: establishing local customer trust first (2020), broadening into retail,
+              e-commerce, lifestyle, and agricultural initiatives (2022), unifying governance and
+              technology management under a central holding company (2026), and continuously
+              strengthening digital capabilities across every division.
+            </p>
+          </Card>
         </div>
       </section>
 

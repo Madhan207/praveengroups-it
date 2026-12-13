@@ -8,9 +8,10 @@ import type { TimelineEvent } from "@/lib/types";
 interface TimelineProps {
   events: TimelineEvent[];
   dark?: boolean;
+  compact?: boolean;
 }
 
-export function Timeline({ events, dark = false }: TimelineProps) {
+export function Timeline({ events, dark = false, compact = false }: TimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -186,8 +187,8 @@ export function Timeline({ events, dark = false }: TimelineProps) {
             </h3>
             <p
               className={`mt-2 text-sm leading-relaxed sm:text-base ${
-                dark ? "text-soft-white/80" : "text-slate-grey"
-              }`}
+                compact ? "line-clamp-2" : ""
+              } ${dark ? "text-soft-white/80" : "text-slate-grey"}`}
             >
               {event.description}
             </p>

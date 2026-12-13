@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { Division, ServiceItem, SiteSetting } from "@/lib/types";
@@ -42,37 +42,42 @@ export function Footer({ settings, divisions, services }: FooterProps) {
             </p>
 
             {/* Social Links */}
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               {settings.facebook_url && (
                 <a
                   href={settings.facebook_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:text-white"
+                  aria-label="Praveen Groups on Facebook"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:bg-white/10 hover:text-white"
                 >
-                  Facebook
+                  <Facebook className="h-3.5 w-3.5 text-electric-blue" aria-hidden="true" />
+                  <span>Facebook</span>
                 </a>
               )}
-              {settings.instagram_url && (
-                <a
-                  href={settings.instagram_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:text-white"
-                >
-                  Instagram
-                </a>
-              )}
-              {settings.linkedin_url && (
-                <a
-                  href={settings.linkedin_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:text-white"
-                >
-                  LinkedIn
-                </a>
-              )}
+              <a
+                href={settings.instagram_url || "https://www.instagram.com/praveengroups.in/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Praveen Groups on Instagram"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:bg-white/10 hover:text-white"
+              >
+                <Instagram className="h-3.5 w-3.5 text-metallic-gold" aria-hidden="true" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={
+                  settings.linkedin_url ||
+                  "https://www.linkedin.com/company/praveen-groups-of-companies"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Praveen Groups on LinkedIn"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 text-xs font-medium text-soft-white transition-colors hover:border-electric-blue hover:bg-white/10 hover:text-white"
+              >
+                <Linkedin className="h-3.5 w-3.5 text-electric-blue" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
 

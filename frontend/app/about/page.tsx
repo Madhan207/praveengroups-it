@@ -77,6 +77,12 @@ export default async function AboutPage() {
                 title="Centralized Corporate & IT Management"
                 subtitle="From regional initiatives in 2020 to formal holding unification in 2026, Praveen Groups connects diverse commercial and social divisions under one technology-driven structure."
               />
+              <p className="mt-4 text-sm leading-relaxed text-slate-grey sm:text-base">
+                Rather than operating each venture in isolation, our parent corporate structure
+                provides shared governance, brand architecture, digital engineering, marketing,
+                process management, and strategic business development from our Kattipalayam
+                headquarters — allowing each division to focus deeply on customer delivery.
+              </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {SECTORS.map((sector) => (
                   <span
@@ -175,7 +181,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Built on Trust & Quality */}
-      <section className="bg-soft-white py-16">
+      <section id="governance" className="bg-soft-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Governance & Standards"
