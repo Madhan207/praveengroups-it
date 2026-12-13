@@ -120,7 +120,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Mission, Vision, Values */}
-      <section className="bg-soft-white py-16 sm:py-20">
+      <section id="mission" className="scroll-mt-24 bg-soft-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Vision & Values"
@@ -167,7 +167,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="bg-white py-16 sm:py-20">
+      <section id="milestones" className="scroll-mt-24 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Milestones"

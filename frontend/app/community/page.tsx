@@ -88,10 +88,10 @@ export default async function CommunityPage() {
                 </div>
                 <div className="mt-6">
                   <Link
-                    href={`/businesses/${trust.slug}`}
+                    href={`/ecosystem#${trust.slug}`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-royal-blue hover:text-electric-blue"
                   >
-                    Read Full Trust Profile
+                    View In Ecosystem
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -148,7 +148,7 @@ export default async function CommunityPage() {
       </section>
 
       {/* Forms: Trust Collaboration + Stay Connected */}
-      <section className="bg-soft-white py-16 sm:py-20">
+      <section id="collaboration-form" className="scroll-mt-24 bg-soft-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">

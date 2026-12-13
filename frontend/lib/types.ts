@@ -57,11 +57,14 @@ export interface BusinessSummary {
   slug: string;
   subtitle: string;
   short_description: string;
+  full_description?: string;
   focus_areas: string[];
   services_offered: string[];
+  planned_digital_capabilities?: string[];
   website_url: string;
   facebook_url: string;
   instagram_url: string;
+  support_phones?: string[];
   division_slug: string;
   division_name: string;
   logo: string | null;

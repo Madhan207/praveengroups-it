@@ -16,6 +16,9 @@ import type { Division } from "@/lib/types";
 interface DivisionCardProps {
   division: Division;
   index?: number;
+  href?: string;
+  onSelect?: () => void;
+  active?: boolean;
 }
 
 const iconMap: Record<Division["accent_style"], React.ComponentType<{ className?: string }>> = {
@@ -42,20 +45,27 @@ const accentBorderMap: Record<Division["accent_style"], string> = {
   transport: "hover:border-royal-blue/60",
 };
 
-export function DivisionCard({ division }: DivisionCardProps) {
+export function DivisionCard({
+  division,
+  href,
+  onSelect,
+  active = false,
+}: DivisionCardProps) {
   const Icon = iconMap[division.accent_style] ?? Building2;
   const isTrust = division.accent_style === "trust";
   const imageSrc = division.hero_image || divisionImageMap[division.slug];
+  const resolvedHref = href ?? `/ecosystem#${division.slug}`;
 
-  return (
-    <Link
-      href={`/ecosystem/${division.slug}`}
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
-        isTrust
-          ? "border-metallic-gold/35 bg-gradient-to-br from-dark-blue to-deep-navy text-white shadow-glass"
-          : "border-white/15 bg-dark-blue/85 text-white shadow-glass"
-      } hover:-translate-y-1.5 ${accentBorderMap[division.accent_style]}`}
-    >
+  const baseClassName = `group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
+    active
+      ? "border-metallic-gold ring-2 ring-metallic-gold/40 bg-dark-blue text-white shadow-card-hover"
+      : isTrust
+        ? "border-metallic-gold/35 bg-gradient-to-br from-dark-blue to-deep-navy text-white shadow-glass"
+        : "border-white/15 bg-dark-blue/85 text-white shadow-glass"
+  } hover:-translate-y-1.5 ${accentBorderMap[division.accent_style]}`;
+
+  const content = (
+    <>
       <div>
         {imageSrc && (
           <div className="relative h-44 w-full overflow-hidden border-b border-white/10">
@@ -88,23 +98,6 @@ export function DivisionCard({ division }: DivisionCardProps) {
         )}
 
         <div className="p-6">
-          {!imageSrc && (
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <div
-                className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${
-                  isTrust
-                    ? "border-metallic-gold/40 bg-metallic-gold/15 text-metallic-gold"
-                    : "border-electric-blue/35 bg-electric-blue/15 text-electric-blue"
-                }`}
-              >
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-soft-white/80">
-                Pillar 0{division.pillar_number}
-              </span>
-            </div>
-          )}
-
           <h3 className="font-heading text-xl font-bold text-white transition-colors group-hover:text-electric-blue">
             {division.name}
           </h3>
@@ -128,11 +121,25 @@ export function DivisionCard({ division }: DivisionCardProps) {
             {division.businesses.length === 1 ? "Operating Entity" : "Operating Entities"}
           </span>
           <span className="inline-flex items-center gap-1 text-electric-blue transition-transform group-hover:translate-x-0.5">
-            Explore
+            {onSelect ? "View Below" : "Explore"}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>
       </div>
+    </>
+  );
+
+  if (onSelect) {
+    return (
+      <button type="button" onClick={onSelect} className={baseClassName}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={resolvedHref} className={baseClassName}>
+      {content}
     </Link>
   );
 }

@@ -229,7 +229,7 @@ export default async function HomePage() {
                   subtitle="Documented milestones from our founding initiatives in 2020 to formal corporate holding unification in 2026 and our next chapter."
                 />
                 <div className="mt-6">
-                  <Button href="/milestones" variant="outline">
+                  <Button href="/about#milestones" variant="outline">
                     View Full Milestones
                   </Button>
                 </div>

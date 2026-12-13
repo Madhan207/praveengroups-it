@@ -15,7 +15,7 @@ interface NavbarProps {
   services: ServiceItem[];
 }
 
-type MenuKey = "about" | "ecosystem" | "functions" | "community" | null;
+type MenuKey = "about" | "ecosystem" | "functions" | null;
 
 export function Navbar({ divisions, services }: NavbarProps) {
   const pathname = usePathname();
@@ -69,79 +69,42 @@ export function Navbar({ divisions, services }: NavbarProps) {
     {
       label: "About Our Group",
       href: "/about",
-      description: "Corporate overview, mission, vision, core values, and centralized holding framework.",
+      description: "Corporate overview, multi-business model, and centralized holding framework.",
       imageSrc: "/images/heroes/about.jpg",
     },
     {
-      label: "Company Milestones",
-      href: "/milestones",
+      label: "Mission, Vision & Values",
+      href: "/about#mission",
+      description: "Core purpose, customer commitment, innovation focus, and guiding corporate values.",
+      imageSrc: "/images/heroes/home-cta.jpg",
+    },
+    {
+      label: "Evolution & Milestones",
+      href: "/about#milestones",
       description: "Documented evolution from 2020 through 2026 corporate holding unification.",
       imageSrc: "/images/heroes/milestones.jpg",
     },
     {
-      label: "Leadership",
-      href: "/leadership",
-      description: "Corporate leadership directory managed via the Praveen Groups CMS.",
-      imageSrc: "/images/heroes/home-cta.jpg",
-    },
-    {
-      label: "Careers",
-      href: "/careers",
-      description: "Explore published openings across our divisions and corporate IT team.",
+      label: "Governance & Standards",
+      href: "/about#governance",
+      description: "GST compliance, MSME alignment, and customer-focused operating standards.",
       imageSrc: "/images/heroes/corporate-functions-studio.jpg",
     },
   ];
 
-  const ecosystemItems: MegaMenuItem[] = [
-    ...divisions.map((div) => ({
-      label: div.name,
-      href: `/ecosystem/${div.slug}`,
-      description: div.tagline || div.short_description,
-      imageSrc: div.hero_image || divisionImages[div.slug] || "/images/divisions/holding-corporate-it.jpg",
-    })),
-    {
-      label: "Industries We Serve",
-      href: "/industries",
-      description: "Sectors spanning technology, e-commerce, services, trusts, and transport.",
-      imageSrc: "/images/heroes/corporate-functions.jpg",
-    },
-  ];
+  const ecosystemItems: MegaMenuItem[] = divisions.map((div) => ({
+    label: div.name,
+    href: `/ecosystem#${div.slug}`,
+    description: div.tagline || div.short_description,
+    imageSrc: div.hero_image || divisionImages[div.slug] || "/images/divisions/holding-corporate-it.jpg",
+  }));
 
-  const functionItems: MegaMenuItem[] = [
-    ...services.map((srv) => ({
-      label: srv.name,
-      href: `/corporate-functions/${srv.slug}`,
-      description: srv.tagline,
-      imageSrc: "/images/heroes/corporate-functions.jpg",
-    })),
-    {
-      label: "Portfolio",
-      href: "/portfolio",
-      description: "Approved client work and corporate digital implementations.",
-      imageSrc: "/images/divisions/holding-corporate-it.jpg",
-    },
-  ];
-
-  const communityItems: MegaMenuItem[] = [
-    {
-      label: "Community Collaboration",
-      href: "/community",
-      description: "Partner with Praveen Welfare Trust & Educational Trust or subscribe for updates.",
-      imageSrc: "/images/divisions/trust.jpg",
-    },
-    {
-      label: "Blog",
-      href: "/blog",
-      description: "Articles on digital growth, SEO, web platforms, and business transformation.",
-      imageSrc: "/images/heroes/corporate-functions.jpg",
-    },
-    {
-      label: "Insights & Updates",
-      href: "/insights",
-      description: "Announcements, corporate initiatives, and ecosystem growth stories.",
-      imageSrc: "/images/divisions/holding-corporate-it.jpg",
-    },
-  ];
+  const functionItems: MegaMenuItem[] = services.map((srv) => ({
+    label: srv.name,
+    href: `/corporate-functions/${srv.slug}`,
+    description: srv.tagline,
+    imageSrc: "/images/heroes/corporate-functions.jpg",
+  }));
 
   const megaMap: Record<
     Exclude<MenuKey, null>,
@@ -176,14 +139,6 @@ export function Navbar({ divisions, services }: NavbarProps) {
       previewImage: "/images/heroes/corporate-functions-studio.jpg",
       items: functionItems,
       footerLink: { label: "Compare Plans & Solutions", href: "/plans" },
-    },
-    community: {
-      title: "Community & Publications",
-      subtitle:
-        "Social impact through our Trusts alongside corporate announcements and digital insights.",
-      previewImage: "/images/divisions/trust.jpg",
-      items: communityItems,
-      footerLink: { label: "Collaborate With Us", href: "/community" },
     },
   };
 
@@ -262,26 +217,21 @@ export function Navbar({ divisions, services }: NavbarProps) {
             "about",
             "About Our Group",
             "/about",
-            pathname.startsWith("/about") ||
-              pathname.startsWith("/milestones") ||
-              pathname.startsWith("/leadership") ||
-              pathname.startsWith("/careers")
+            pathname.startsWith("/about")
           )}
 
           {renderDropdownTrigger(
             "ecosystem",
             "Ecosystem",
             "/ecosystem",
-            pathname.startsWith("/ecosystem") ||
-              pathname.startsWith("/businesses") ||
-              pathname.startsWith("/industries")
+            pathname.startsWith("/ecosystem")
           )}
 
           {renderDropdownTrigger(
             "functions",
             "Corporate Functions",
             "/corporate-functions/digital-marketing",
-            pathname.startsWith("/corporate-functions") || pathname.startsWith("/portfolio")
+            pathname.startsWith("/corporate-functions")
           )}
 
           <Link
@@ -292,14 +242,13 @@ export function Navbar({ divisions, services }: NavbarProps) {
             Plans &amp; Solutions
           </Link>
 
-          {renderDropdownTrigger(
-            "community",
-            "Community Collaboration",
-            "/community",
-            pathname.startsWith("/community") ||
-              pathname.startsWith("/blog") ||
-              pathname.startsWith("/insights")
-          )}
+          <Link
+            href="/community"
+            onMouseEnter={() => setActiveMega(null)}
+            className={navLinkClass(pathname.startsWith("/community"))}
+          >
+            Community Collaboration
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -340,7 +289,7 @@ export function Navbar({ divisions, services }: NavbarProps) {
               Home
             </Link>
 
-            {(["about", "ecosystem", "functions", "community"] as const).map((key) => {
+            {(["about", "ecosystem", "functions"] as const).map((key) => {
               const section = megaMap[key];
               const isOpen = mobileGroup === key;
               return (
@@ -384,6 +333,13 @@ export function Navbar({ divisions, services }: NavbarProps) {
               className="flex min-h-[44px] items-center rounded-xl px-3 font-medium text-deep-navy hover:bg-soft-white"
             >
               Plans &amp; Solutions
+            </Link>
+
+            <Link
+              href="/community"
+              className="flex min-h-[44px] items-center rounded-xl px-3 font-medium text-deep-navy hover:bg-soft-white"
+            >
+              Community Collaboration
             </Link>
 
             <div className="pt-3">
