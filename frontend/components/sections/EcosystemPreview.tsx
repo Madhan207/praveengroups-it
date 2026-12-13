@@ -77,7 +77,7 @@ export function EcosystemPreview({ divisions }: EcosystemPreviewProps) {
               <p className="mt-1 text-sm text-slate-grey">{activeDivision.short_description}</p>
             </div>
             <Link
-              href={`/ecosystem#${activeDivision.slug}`}
+              href={`/ecosystem/${activeDivision.slug}`}
               className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-royal-blue/10 px-4 py-2 text-sm font-semibold text-royal-blue hover:bg-royal-blue hover:text-white"
             >
               View Division
@@ -89,7 +89,7 @@ export function EcosystemPreview({ divisions }: EcosystemPreviewProps) {
             {activeDivision.businesses.map((biz) => (
               <Link
                 key={biz.slug}
-                href={`/ecosystem#${biz.slug}`}
+                href={`/ecosystem/${activeDivision.slug}#${biz.slug}-details`}
                 className="group rounded-xl border border-slate-grey/15 bg-soft-white/60 p-4 transition-all hover:border-royal-blue/40 hover:bg-white hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue"
               >
                 <div className="flex items-center justify-between gap-2">

@@ -88,10 +88,10 @@ export default async function CommunityPage() {
                 </div>
                 <div className="mt-6">
                   <Link
-                    href={`/ecosystem#${trust.slug}`}
+                    href={`/ecosystem/trust#${trust.slug}-details`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-royal-blue hover:text-electric-blue"
                   >
-                    View In Ecosystem
+                    View Trust Details
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>

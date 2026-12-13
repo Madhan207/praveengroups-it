@@ -54,7 +54,7 @@ export function DivisionCard({
   const Icon = iconMap[division.accent_style] ?? Building2;
   const isTrust = division.accent_style === "trust";
   const imageSrc = division.hero_image || divisionImageMap[division.slug];
-  const resolvedHref = href ?? `/ecosystem#${division.slug}`;
+  const resolvedHref = href ?? `/ecosystem/${division.slug}`;
 
   const baseClassName = `group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
     active

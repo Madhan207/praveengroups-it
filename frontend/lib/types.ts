@@ -65,6 +65,7 @@ export interface BusinessSummary {
   facebook_url: string;
   instagram_url: string;
   support_phones?: string[];
+  support_hours?: string;
   division_slug: string;
   division_name: string;
   logo: string | null;

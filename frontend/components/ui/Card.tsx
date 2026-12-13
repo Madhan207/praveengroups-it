@@ -2,14 +2,20 @@ import React from "react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-interface CardProps {
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   interactive?: boolean;
   dark?: boolean;
 }
 
-export function Card({ children, className, interactive = false, dark = false }: CardProps) {
+export function Card({
+  children,
+  className,
+  interactive = false,
+  dark = false,
+  ...props
+}: CardProps) {
   return (
     <div
       className={twMerge(
@@ -25,6 +31,7 @@ export function Card({ children, className, interactive = false, dark = false }:
           className
         )
       )}
+      {...props}
     >
       {children}
     </div>

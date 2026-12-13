@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { getServices } from "@/lib/api";
+import { getDivisions, getServices } from "@/lib/api";
 import { SITE_URL } from "@/lib/constants";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const services = await getServices();
+  const [divisions, services] = await Promise.all([getDivisions(), getServices()]);
 
   const staticRoutes = [
     "/",
@@ -22,6 +22,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "/" ? 1 : 0.8,
   }));
 
+  const divisionRoutes = divisions.map((d) => ({
+    url: `${SITE_URL}/ecosystem/${d.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
   const serviceRoutes = services.map((s) => ({
     url: `${SITE_URL}/corporate-functions/${s.slug}`,
     lastModified: new Date(),
@@ -29,5 +36,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  return [...staticRoutes, ...divisionRoutes, ...serviceRoutes];
 }

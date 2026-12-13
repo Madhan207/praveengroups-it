@@ -89,7 +89,7 @@ export function Footer({ settings, divisions, services }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-soft-white/75">
               {divisions.map((div) => (
                 <li key={div.slug}>
-                  <Link href={`/ecosystem#${div.slug}`} className="hover:text-white">
+                  <Link href={`/ecosystem/${div.slug}`} className="hover:text-white">
                     {div.name}
                   </Link>
                 </li>

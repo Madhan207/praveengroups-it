@@ -94,7 +94,7 @@ export function Navbar({ divisions, services }: NavbarProps) {
 
   const ecosystemItems: MegaMenuItem[] = divisions.map((div) => ({
     label: div.name,
-    href: `/ecosystem#${div.slug}`,
+    href: `/ecosystem/${div.slug}`,
     description: div.tagline || div.short_description,
     imageSrc: div.hero_image || divisionImages[div.slug] || "/images/divisions/holding-corporate-it.jpg",
   }));

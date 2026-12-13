@@ -23,6 +23,7 @@ class BusinessSummarySerializer(serializers.ModelSerializer):
             "facebook_url",
             "instagram_url",
             "support_phones",
+            "support_hours",
             "division_slug",
             "division_name",
             "logo",
