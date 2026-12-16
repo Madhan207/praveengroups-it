@@ -17,7 +17,7 @@ export function IntroLoader() {
       const timer = window.setTimeout(() => setVisible(false), 1200);
       return () => window.clearTimeout(timer);
     } catch {
-      // sessionStorage unavailable; skip non-blocking badge
+      // sessionStorage unavailable; skip loader
     }
   }, []);
 
@@ -26,27 +26,47 @@ export function IntroLoader() {
   return (
     <div
       role="status"
-      aria-label="Welcome to Praveen Groups of Companies"
-      className="pointer-events-none fixed inset-x-0 top-24 z-40 flex justify-center px-4"
+      aria-label="Loading Praveen Groups corporate website"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-deep-navy text-white"
     >
-      <div className="pointer-events-auto flex items-center gap-4 rounded-2xl border border-electric-blue/35 bg-deep-navy/90 px-5 py-3 text-white shadow-2xl backdrop-blur-md">
-        <BrandLogo variant="light" compact />
-        <div className="min-w-0">
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-metallic-gold">
-            Praveen Groups of Companies
-          </p>
-          <div className="mt-1.5 h-0.5 w-36 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full w-full origin-left animate-pulse bg-gradient-to-r from-royal-blue via-electric-blue to-metallic-gold" />
-          </div>
+      {/* Subtle radial depth backdrop — non-blocking */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 45%, rgba(52, 120, 246, 0.28), transparent 60%)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative flex flex-col items-center text-center transition-all duration-500 ease-out">
+        <div className="scale-125">
+          <BrandLogo variant="light" />
+        </div>
+        <div className="mt-8 h-0.5 w-44 overflow-hidden rounded-full bg-white/15">
+          <div
+            className="h-full w-full origin-left bg-gradient-to-r from-royal-blue via-electric-blue to-metallic-gold"
+            style={{ animation: "pgIntroBar 1.1s ease-in-out forwards" }}
+          />
         </div>
         <button
           type="button"
           onClick={() => setVisible(false)}
-          className="ml-2 text-[11px] font-semibold uppercase tracking-wider text-soft-white/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue"
+          className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-soft-white/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue"
         >
-          Dismiss
+          Enter Site
         </button>
       </div>
+      <style jsx>{`
+        @keyframes pgIntroBar {
+          from {
+            transform: translateX(-100%);
+          }
+          to {
+            transform: translateX(0%);
+          }
+        }
+      `}</style>
     </div>
   );
 }
