@@ -20,6 +20,12 @@ class CorporateAPITests(APITestCase):
     def setUpTestData(cls) -> None:
         call_command("seed_praveengroups")
 
+    def test_ping_avoids_database_query(self) -> None:
+        with patch("apps.core.views.connection.cursor", side_effect=AssertionError("DB touched")):
+            res = self.client.get("/api/v1/ping/")
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(res.data, {"status": "alive"})
+
     def test_health_and_site_settings_mask_unpublished_fields(self) -> None:
         health = self.client.get("/api/v1/health/")
         self.assertEqual(health.status_code, status.HTTP_200_OK)

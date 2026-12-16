@@ -8,6 +8,17 @@ from .models import SiteSetting, TimelineEvent
 from .serializers import SiteSettingSerializer, TimelineEventSerializer
 
 
+class PingView(APIView):
+    """Lightweight keep-alive endpoint that avoids waking serverless PostgreSQL."""
+
+    authentication_classes: list = []
+    permission_classes: list = []
+    throttle_classes: list = []
+
+    def get(self, request: Request) -> Response:
+        return Response({"status": "alive"}, status=status.HTTP_200_OK)
+
+
 class HealthCheckView(APIView):
     """Lightweight readiness probe verifying database connectivity without leaking errors."""
 

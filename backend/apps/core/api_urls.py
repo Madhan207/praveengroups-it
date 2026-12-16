@@ -14,7 +14,7 @@ from apps.content.views import (
     PostDetailView,
     PostListView,
 )
-from apps.core.views import HealthCheckView, SiteSettingView, TimelineEventListView
+from apps.core.views import HealthCheckView, PingView, SiteSettingView, TimelineEventListView
 from apps.enquiries.views import EnquiryCreateView
 from apps.services.views import (
     PackageCategoryListView,
@@ -24,6 +24,7 @@ from apps.services.views import (
 )
 
 urlpatterns = [
+    path("ping/", PingView.as_view(), name="ping"),
     path("health/", HealthCheckView.as_view(), name="health-check"),
     path("site-settings/", SiteSettingView.as_view(), name="site-settings"),
     path("timeline/", TimelineEventListView.as_view(), name="timeline-list"),
