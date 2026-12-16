@@ -119,13 +119,24 @@ export function Footer({ settings, divisions, services }: FooterProps) {
               Corporate Contacts
             </h2>
             <div className="mt-4">
-              <a
-                href={`mailto:${settings.email}`}
-                className="inline-flex items-center gap-2 text-xs font-medium text-soft-white/95 hover:text-white sm:text-sm"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-electric-blue" aria-hidden="true" />
-                <span className="whitespace-nowrap">{settings.email}</span>
-              </a>
+              <div className="space-y-2">
+                <a
+                  href="mailto:admin@praveengroups.in"
+                  className="flex items-center gap-2 text-xs font-medium text-soft-white/95 hover:text-white sm:text-sm"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-electric-blue" aria-hidden="true" />
+                  <span className="whitespace-nowrap">admin@praveengroups.in</span>
+                </a>
+                {settings.email && settings.email.toLowerCase() !== "admin@praveengroups.in" && (
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="flex items-center gap-2 text-xs font-medium text-soft-white/95 hover:text-white sm:text-sm"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-electric-blue" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{settings.email}</span>
+                  </a>
+                )}
+              </div>
 
               <div className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10 bg-dark-blue/40 px-4">
                 {contacts.map((c) => (

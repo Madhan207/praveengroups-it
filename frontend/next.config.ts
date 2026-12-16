@@ -11,12 +11,12 @@ const apiOrigin = (() => {
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://ssl.google-analytics.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com`,
-  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com`,
-  "frame-src 'self' https://www.googletagmanager.com",
+  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net`,
+  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com`,
+  "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "object-src 'none'",
