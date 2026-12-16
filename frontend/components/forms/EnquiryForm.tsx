@@ -9,9 +9,7 @@ import { submitEnquiry } from "@/lib/api";
 import { COMMUNITY_COLLABORATION_OPTIONS } from "@/lib/constants";
 import type { EnquiryType } from "@/lib/types";
 import {
-  communityCollaborationSchema,
-  enquirySchema,
-  updatesSubscriptionSchema,
+  getEnquirySchema,
   type EnquiryFormValues,
 } from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
@@ -47,12 +45,7 @@ export function EnquiryForm({
   const [serverSuccess, setServerSuccess] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const schema =
-    defaultType === "community_collaboration"
-      ? communityCollaborationSchema
-      : defaultType === "updates_subscription"
-        ? updatesSubscriptionSchema
-        : enquirySchema;
+  const schema = getEnquirySchema(defaultType);
 
   const {
     register,

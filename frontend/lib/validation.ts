@@ -1,6 +1,7 @@
 import { z } from "zod";
+import type { EnquiryType } from "./types";
 
-export const enquirySchema = z.object({
+const baseEnquiryFields = {
   enquiry_type: z.enum([
     "business",
     "service",
@@ -22,30 +23,42 @@ export const enquirySchema = z.object({
   service_category: z.string().trim().max(160).optional(),
   collaboration_type: z.string().trim().max(120).optional(),
   subject: z.string().trim().max(220).optional(),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Please provide a brief description (at least 10 characters).")
-    .max(3000),
+  message: z.string().trim().max(3000),
   website: z.string().max(0).optional(),
-});
+};
 
-export const communityCollaborationSchema = enquirySchema.extend({
-  enquiry_type: z.literal("community_collaboration"),
-  collaboration_type: z
-    .string()
-    .trim()
-    .min(2, "Please choose a collaboration category."),
-});
+function createEnquirySchema(options: { forceCollaboration?: boolean; allowEmptyMessage?: boolean } = {}) {
+  return z.object(baseEnquiryFields).superRefine((data, ctx) => {
+    const needsMessage = !options.allowEmptyMessage && data.enquiry_type !== "updates_subscription";
+    if (needsMessage && data.message.trim().length < 10) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["message"],
+        message: "Please provide a brief description (at least 10 characters).",
+      });
+    }
 
-export const updatesSubscriptionSchema = z.object({
-  enquiry_type: z.literal("updates_subscription"),
-  name: z.string().trim().min(2, "Please enter your name.").max(150),
-  email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().optional(),
-  message: z.string().optional(),
-  website: z.string().max(0).optional(),
-});
+    const needsCollaboration =
+      options.forceCollaboration || data.enquiry_type === "community_collaboration";
+    if (needsCollaboration && (!data.collaboration_type || data.collaboration_type.trim().length < 2)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["collaboration_type"],
+        message: "Please choose a collaboration category.",
+      });
+    }
+  });
+}
+
+export const enquirySchema = createEnquirySchema();
+export const communityCollaborationSchema = createEnquirySchema({ forceCollaboration: true });
+export const updatesSubscriptionSchema = createEnquirySchema({ allowEmptyMessage: true });
+
+export function getEnquirySchema(type: EnquiryType) {
+  if (type === "community_collaboration") return communityCollaborationSchema;
+  if (type === "updates_subscription") return updatesSubscriptionSchema;
+  return enquirySchema;
+}
 
 export type EnquiryFormValues = z.infer<typeof enquirySchema>;
 export type CommunityCollaborationValues = z.infer<typeof communityCollaborationSchema>;
