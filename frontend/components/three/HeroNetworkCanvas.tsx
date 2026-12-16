@@ -4,12 +4,40 @@ import React, { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 
 import { HeroNetworkScene } from "./HeroNetworkScene";
-import { StaticNetworkFallback } from "./StaticNetworkFallback";
+
+function StaticNetworkFallback() {
+  return (
+    <div
+      className="pointer-events-none flex h-full w-full items-center justify-center"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 420 420"
+        className="h-full max-h-[380px] w-full max-w-[380px] opacity-90"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="210" cy="210" r="155" stroke="#3478F6" strokeOpacity="0.45" strokeDasharray="6 6" />
+        <circle cx="210" cy="210" r="110" stroke="#C9A45C" strokeOpacity="0.5" />
+        <line x1="210" y1="210" x2="210" y2="55" stroke="#C9A45C" strokeWidth="1.5" />
+        <line x1="210" y1="210" x2="68" y2="160" stroke="#3478F6" strokeWidth="1.5" />
+        <line x1="210" y1="210" x2="352" y2="160" stroke="#3478F6" strokeWidth="1.5" />
+        <line x1="210" y1="210" x2="112" y2="330" stroke="#C9A45C" strokeWidth="1.5" />
+        <line x1="210" y1="210" x2="308" y2="330" stroke="#3478F6" strokeWidth="1.5" />
+        <circle cx="210" cy="210" r="40" fill="#0B1F3A" stroke="#C9A45C" strokeWidth="2.5" />
+        <circle cx="210" cy="55" r="24" fill="#071426" stroke="#3478F6" strokeWidth="2" />
+        <circle cx="68" cy="160" r="24" fill="#071426" stroke="#60A5FA" strokeWidth="2" />
+        <circle cx="352" cy="160" r="24" fill="#071426" stroke="#C9A45C" strokeWidth="2" />
+        <circle cx="112" cy="330" r="24" fill="#071426" stroke="#E5C178" strokeWidth="2" />
+        <circle cx="308" cy="330" r="24" fill="#071426" stroke="#38BDF8" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}
 
 export function HeroNetworkCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [webglReady, setWebglReady] = useState(false);
-  const [idleReady, setIdleReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -23,7 +51,7 @@ export function HeroNetworkCanvas() {
 
     setIsMobile(window.innerWidth < 768);
     const onResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("resize", onResize);
 
     try {
       const canvas = document.createElement("canvas");
@@ -42,39 +70,15 @@ export function HeroNetworkCanvas() {
     );
     if (containerRef.current) observer.observe(containerRef.current);
 
-    let idleId: number | undefined;
-    let fallbackTimer: number | undefined;
-    const markReady = () => setIdleReady(true);
-
-    const winWithIdle = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof winWithIdle.requestIdleCallback === "function") {
-      idleId = winWithIdle.requestIdleCallback(markReady, { timeout: 650 });
-    } else {
-      fallbackTimer = window.setTimeout(markReady, 350);
-    }
-
-    window.addEventListener("pointerdown", markReady, { once: true, passive: true });
-
     return () => {
       motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisChange);
-      window.removeEventListener("pointerdown", markReady);
       observer.disconnect();
-      if (idleId !== undefined && typeof winWithIdle.cancelIdleCallback === "function") {
-        winWithIdle.cancelIdleCallback(idleId);
-      }
-      if (fallbackTimer !== undefined) {
-        window.clearTimeout(fallbackTimer);
-      }
     };
   }, []);
 
-  const shouldRender3D = webglReady && idleReady && !reducedMotion;
+  const shouldRender3D = webglReady && !reducedMotion;
 
   return (
     <div
@@ -85,9 +89,9 @@ export function HeroNetworkCanvas() {
       {shouldRender3D ? (
         <Canvas
           camera={{ position: [0, 0.2, 4.95], fov: 46 }}
-          dpr={isMobile ? [1, 1.2] : [1, 1.5]}
+          dpr={[1, 1.5]}
           frameloop={isVisible && tabVisible ? "always" : "never"}
-          gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         >
           <HeroNetworkScene isMobile={isMobile} />
         </Canvas>

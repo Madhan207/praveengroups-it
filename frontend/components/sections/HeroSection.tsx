@@ -3,18 +3,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-import { StaticNetworkFallback } from "@/components/three/StaticNetworkFallback";
 import { Button } from "@/components/ui/Button";
 import type { BusinessSummary } from "@/lib/types";
 
 const HeroNetworkCanvas = dynamic(
   () => import("@/components/three/HeroNetworkCanvas").then((mod) => mod.HeroNetworkCanvas),
-  {
-    ssr: false,
-    loading: () => <StaticNetworkFallback />,
-  }
+  { ssr: false }
 );
 
 const DEFAULT_COMPANIES = [
@@ -37,6 +34,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ businesses = [] }: HeroSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   const companyNames = useMemo(() => {
     const names = businesses
       .map((b) => b.name)
@@ -47,18 +46,9 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
   const [wordIndex, setWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState(companyNames[0] || "PraveenMart");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion) {
+    if (prefersReducedMotion) {
       setDisplayedText(companyNames[0] || "PraveenMart");
       return;
     }
@@ -82,20 +72,26 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
     }
 
     return () => window.clearTimeout(timeoutId);
-  }, [companyNames, displayedText, isDeleting, reducedMotion, wordIndex]);
+  }, [companyNames, displayedText, isDeleting, prefersReducedMotion, wordIndex]);
+
+  const containerProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.55, ease: "easeOut" as const },
+      };
 
   return (
     <section className="relative overflow-hidden bg-deep-navy text-white">
-      {/* Priority architectural hero backdrop for fast LCP discovery */}
+      {/* Natural architectural backdrop clearly visible behind hero */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
           src="/images/heroes/about.jpg"
           alt="Praveen Groups corporate headquarters"
           fill
           sizes="100vw"
-          quality={80}
           priority
-          fetchPriority="high"
           className="object-cover object-center opacity-85"
         />
         <div
@@ -109,8 +105,8 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Left column: Instant SSR visible LCP headline, typing names, copy & CTAs */}
-          <div className="lg:col-span-6">
+          {/* Left column: Headline, Typing Company Names, Copy & CTAs */}
+          <motion.div {...containerProps} className="lg:col-span-6">
             <h1 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#BAE6FD] drop-shadow-[0_2px_10px_rgba(7,20,38,0.85)] sm:text-base">
               Multi-Business Group &amp; Central Corporate Digital Technology Company
             </h1>
@@ -126,7 +122,7 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
               </span>
               <span aria-hidden="true">
                 {displayedText}
-                {!reducedMotion && (
+                {!prefersReducedMotion && (
                   <span className="ml-0.5 inline-block h-[1em] w-[3px] animate-pulse bg-electric-blue align-middle" />
                 )}
               </span>
@@ -149,9 +145,9 @@ export function HeroSection({ businesses = [] }: HeroSectionProps) {
                 Talk To Our Team
               </Button>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right column: Idle-mounted 3D Revolving Group Companies Network */}
+          {/* Right column: Unobstructed 3D Revolving Group Companies Network */}
           <div className="lg:col-span-6">
             <HeroNetworkCanvas />
           </div>

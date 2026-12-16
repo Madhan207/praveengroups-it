@@ -1,25 +1,27 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function IntroLoader() {
+  const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion) return;
     try {
       const seen = window.sessionStorage.getItem("pg_intro_seen");
       if (seen) return;
       window.sessionStorage.setItem("pg_intro_seen", "1");
       setVisible(true);
-      const timer = window.setTimeout(() => setVisible(false), 1200);
+      const timer = window.setTimeout(() => setVisible(false), 1650);
       return () => window.clearTimeout(timer);
     } catch {
       // sessionStorage unavailable; skip loader
     }
-  }, []);
+  }, [prefersReducedMotion]);
 
   if (!visible) return null;
 
@@ -39,14 +41,21 @@ export function IntroLoader() {
         aria-hidden="true"
       />
 
-      <div className="relative flex flex-col items-center text-center transition-all duration-500 ease-out">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="relative flex flex-col items-center text-center"
+      >
         <div className="scale-125">
           <BrandLogo variant="light" />
         </div>
         <div className="mt-8 h-0.5 w-44 overflow-hidden rounded-full bg-white/15">
-          <div
-            className="h-full w-full origin-left bg-gradient-to-r from-royal-blue via-electric-blue to-metallic-gold"
-            style={{ animation: "pgIntroBar 1.1s ease-in-out forwards" }}
+          <motion.div
+            initial={{ x: "-100%" }}
+            animate={{ x: "0%" }}
+            transition={{ duration: 1.35, ease: "easeInOut" }}
+            className="h-full w-full bg-gradient-to-r from-royal-blue via-electric-blue to-metallic-gold"
           />
         </div>
         <button
@@ -56,17 +65,7 @@ export function IntroLoader() {
         >
           Enter Site
         </button>
-      </div>
-      <style jsx>{`
-        @keyframes pgIntroBar {
-          from {
-            transform: translateX(-100%);
-          }
-          to {
-            transform: translateX(0%);
-          }
-        }
-      `}</style>
+      </motion.div>
     </div>
   );
 }

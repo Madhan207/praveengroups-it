@@ -26,7 +26,7 @@ const CLIENT_API_BASE =
 async function fetchApi<T>(endpoint: string): Promise<T | null> {
   try {
     const res = await fetch(`${SERVER_API_BASE}${endpoint}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 60 },
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(8000),
     });
