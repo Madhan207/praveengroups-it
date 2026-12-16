@@ -181,6 +181,7 @@ export default async function HomePage() {
         <PageHeroBackdrop
           imageSrc="/images/heroes/corporate-functions-studio.jpg"
           alt="Corporate IT and digital technology team collaborating"
+          priority={false}
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
@@ -283,6 +284,7 @@ export default async function HomePage() {
         <PageHeroBackdrop
           imageSrc="/images/heroes/home-cta.jpg"
           alt="Business partnership and strategic growth meeting"
+          priority={false}
         />
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
           <Reveal>

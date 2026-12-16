@@ -58,12 +58,12 @@ export default async function RootLayout({
         <Script
           id="google-tag-script"
           async
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtm.js?id=${tagId}`}
         />
         <Script
           id="google-tag-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];

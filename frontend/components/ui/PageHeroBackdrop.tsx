@@ -4,11 +4,13 @@ import Image from "next/image";
 interface PageHeroBackdropProps {
   imageSrc: string;
   alt?: string;
+  priority?: boolean;
 }
 
 export function PageHeroBackdrop({
   imageSrc,
   alt = "Praveen Groups corporate backdrop",
+  priority = true,
 }: PageHeroBackdropProps) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -17,7 +19,8 @@ export function PageHeroBackdrop({
         alt={alt}
         fill
         sizes="100vw"
-        priority
+        quality={75}
+        priority={priority}
         className="object-cover object-center opacity-95"
       />
       {/* Light directional scrim only behind text so natural photography stays clearly visible */}
