@@ -11,12 +11,12 @@ const apiOrigin = (() => {
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://*.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://*.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://www.google.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net`,
-  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com`,
-  "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net",
+  `img-src 'self' data: blob: ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com`,
+  `connect-src 'self' ${apiOrigin} https://praveengroups.in https://api.praveengroups.in https://*.onrender.com https://*.koyeb.app https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://region1.google-analytics.com https://ad.doubleclick.net https://*.doubleclick.net https://*.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.co.in https://pagead2.googlesyndication.com`,
+  "frame-src 'self' https://www.googletagmanager.com https://bid.g.doubleclick.net https://td.doubleclick.net https://*.doubleclick.net",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "object-src 'none'",
